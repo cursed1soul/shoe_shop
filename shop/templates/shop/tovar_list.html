@@ -1,0 +1,113 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}
+Товары
+{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Каталог обуви
+</h1>
+
+{% if user.is_staff or user.is_superuser %}
+
+<form method="get" class="search-form">
+
+    <input type="text"
+           name="q"
+           placeholder="Поиск товара..."
+           class="search-input">
+
+    <button type="submit" class="btn">
+        Найти
+    </button>
+
+</form>
+
+{% endif %}
+
+
+{% if user.is_superuser %}
+
+<a href="{% url 'tovar_add' %}" class="btn">
+    + Добавить товар
+</a>
+
+<br><br><br>
+
+{% endif %}
+
+
+<div class="products-grid">
+
+{% for t in tovary %}
+
+<div class="card">
+
+    {% if t.foto %}
+
+        <img src="{{ t.foto.url }}"
+             class="card-image">
+
+    {% endif %}
+
+    <div class="card-body">
+
+        {% if t.skidka > 15 %}
+
+        <div class="sale-badge">
+            Скидка {{ t.skidka }}%
+        </div>
+
+        {% endif %}
+
+        <div class="product-title">
+            {{ t.naz }}
+        </div>
+
+        <div class="price">
+            {{ t.cena_so_skidkoi }} ₽
+        </div>
+
+        <div class="product-info">
+            Пункт выдачи: {{ t.punkt }}
+        </div>
+
+        <div class="product-info">
+            Старая цена: {{ t.cena }} ₽
+        </div>
+
+        {% if user.is_superuser %}
+
+        <div class="card-actions">
+
+            <a href="{% url 'tovar_edit' t.pk %}"
+               class="btn">
+                Изменить
+            </a>
+
+            <a href="{% url 'tovar_del' t.pk %}"
+               class="btn danger-btn">
+                Удалить
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="empty-box">
+    Товаров пока нет
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

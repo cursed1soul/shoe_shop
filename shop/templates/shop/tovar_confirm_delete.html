@@ -1,0 +1,21 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+
+<h2>Удаление товара</h2>
+
+<p>
+    Удалить товар "{{ tovar.naz }}"?
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit" class="btn">
+        Да, удалить
+    </button>
+
+</form>
+
+{% endblock %}

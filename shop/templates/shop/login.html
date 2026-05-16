@@ -1,0 +1,54 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}
+Вход
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 500px;
+            margin: 60px auto;
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.08);">
+
+    <h1 style="font-size: 38px;
+               margin-bottom: 30px;">
+        Вход
+    </h1>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <input type="text"
+               name="username"
+               placeholder="Логин"
+               class="search-input"
+               style="margin-bottom: 18px; width: 100%;">
+
+        <input type="password"
+               name="password"
+               placeholder="Пароль"
+               class="search-input"
+               style="margin-bottom: 24px; width: 100%;">
+
+        <button type="submit" class="btn" style="width: 100%;">
+            Войти
+        </button>
+
+    </form>
+
+    {% if error %}
+
+    <div style="margin-top: 20px;
+                color: #f87171;">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
